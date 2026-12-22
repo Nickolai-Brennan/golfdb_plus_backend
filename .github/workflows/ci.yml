@@ -1,0 +1,16 @@
+name: Backend CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python export_openapi.py && git diff --exit-code -- catalog/fastapi-openapi.json
+      - run: docker build -t golfdb-backend:test .
