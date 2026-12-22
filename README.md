@@ -17,3 +17,7 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+## Full-stack verification
+
+A push to `main` calls the shared [GolfDB+ integrated stack workflow](https://github.com/Nickolai-Brennan/golfdb_plus_backstage/actions/workflows/stack-ci.yml) using this repository's exact commit. You can also run **Verify integrated GolfDB+ stack** manually. For coordinated pre-merge revisions, use the central workflow's explicit frontend/backend ref inputs. This is a read-only test workflow, not a production deployment.
